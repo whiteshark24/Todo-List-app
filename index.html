@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="them-color" content="#6541e8">
+    <title>Smart To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app-container">
+        <header class="top-header">
+            <div class="logo">
+                <span class="logo-icon">✔︎</span>
+                <span>TaskFlow</span>
+            </div>
+
+            <div class="header-action">
+                <button id="themeBtn" class="icon-btn" title="Toggle theme">☀️</button>
+                <button id="settingBtn" class="icon-btn" title="Setting">⚙️</button>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <p class="welcome-label">YOUR PERSONAL WORKSPACE</p>
+                <h1>Welcome Back!</h1>
+                <p class="subtitle">Stay productive and get more done.</p>
+            </div>
+            <div class="profile-icon">YM</div>
+        </section>
+
+        <section class="statistics">
+            <div class="stat-card completed-card">
+                <div class="stat-icon">✔︎</div>
+                <h2 id="completedCount">0</h2>
+                <p>Completed</p>
+            </div>
+
+            <div class="stat-card pending-card">
+                <div class="stat-icon">◔</div>
+                <h2 id="pendingCount">0</h2>
+                <p>Pending</p>
+            </div>
+
+            <div class="stat-card priority-card">
+                <div class="stat-icon">★</div>
+                <h2 id="highPriorityCount">0</h2>
+                <p>High Priority</p>
+            </div>
+        </section>
+
+        <section class="progress-section">
+            <div class="progress-info">
+                <span>Overall Progress</span>
+                <strong id="progressText">0%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+        </section>
+
+        <section class="add-task-section">
+            <h2>Create a New Task</h2>
+
+            <form id="taskForm">
+                <div class="input-row">
+                    <input type="text" id="taskInput" placeholder="Add a new task..." maxlength="120" required>
+
+                    <button type="submit" class="add-btn"><span>+</span> Add Task</button>
+                </div>
+
+                <div class="options-row">
+                    <div class="form-group">
+                        <label for="prioritySelect">Priority</label>
+                        <select id="prioritySelect">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dueDateInput">Due date and time</label>
+                        <input type="datetime-local" id="dueDateInput" class="due-date">
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="tasks-section">
+            <div class="tasks-heading">
+                <h2>My Tasks</h2>
+                <span id="taskTotal">0 tasks</span>
+            </div>
+            <nav class="filter-buttons" aria-label="Filter tasks">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+                <button class="filter-btn" data-filter="high">★ High Priority</button>
+            </nav>
+
+            <div id="taskList" class="task-list"></div>
+
+            <div id="emptyStat" class="empty-stat">
+                <div class="empty-icon">✔︎</div>
+                <h3>No tasks found</h3>
+                <p>Add a task or select another filter.</p>
+            </div>
+
+            <button id="clearCompletedBtn" class="clear-btn">↻ Clear Completed Tasks</button>
+        </section>
+
+        <footer>
+            <p>TaskFlow - Organise your day, one task at a time.</p>
+        </footer>
+    </main>
+
+    <script src="todo-app.js"></script>
+</body>
+
+</html>
