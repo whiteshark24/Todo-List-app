@@ -38,8 +38,7 @@ function loadTasks() {
             return []
         }
 
-        return parsedTasks
-            //  parsedTasks.filter(task => task && typeof task.id === "string" && ["Low", "Medium", "High"].includes(task.priority))
+        return parsedTasks.filter(task => task && typeof task.id === "string" && ["low", "medium", "high"].includes(task.priority))
     } catch (error) {
         console.error("Could not load saved tasks:", error)
         return []
@@ -350,8 +349,6 @@ filterButtons.forEach((button) => {
         filterTasks(button.dataset.filter)
     })
 })
-
-console.log("Task list element:", taskList);
 
 // START APPLICATION
 loadTheme()
