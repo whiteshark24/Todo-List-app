@@ -27,6 +27,7 @@ let currentFilter = "all"
 function loadTasks() {
     try {
         const savedTasks = localStorage.getItem("tasks")
+        console.log(savedTasks)
 
         if (!savedTasks) {
             return []
@@ -38,7 +39,8 @@ function loadTasks() {
             return []
         }
 
-        return parsedTasks.filter(task => task && typeof task.id === "string" && ["low", "medium", "high"].includes(task.priority))
+        return parsedTasks
+            // .filter(task => task && typeof task.id === "string" && ["low", "medium", "high"].includes(task.priority))
     } catch (error) {
         console.error("Could not load saved tasks:", error)
         return []
@@ -49,6 +51,7 @@ function loadTasks() {
 function saveTasks() {
     try {
         localStorage.setItem("tasks", JSON.stringify(tasks))
+        console.log(localStorage.setItem("tasks", JSON.stringify(tasks)))
     } catch (error) {
         console.error("Could not save tasks:", error)
         alert("Your browser could not save the tasks.")
